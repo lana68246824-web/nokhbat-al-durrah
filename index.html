@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو مطعم نخبة الدرة</title>
+<meta name="description" content="منيو مطعم نخبة الدرة للوجبات السريعة في القويعية">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f6bd38;--bg:#fff4d9;--card:#fffdf7;--red:#b8332c;--ink:#2a1609;--or:#c4560c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--y);text-align:center;padding:calc(24px + env(safe-area-inset-top)) 16px 20px;border-bottom:8px solid var(--red)}
+header small{display:block;color:var(--or);font-weight:900;letter-spacing:2px}
+h1{font:400 clamp(2.4rem,11vw,4rem)/1.3 Lalezar,Cairo,sans-serif;color:var(--red)}
+header p{font-weight:700}
+header a{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;border-radius:30px;padding:8px 18px;text-decoration:none;font-weight:700}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none;max-width:1000px;margin:auto}
+nav button{flex:none;font:700 .95rem Cairo,sans-serif;border:0;border-radius:30px;padding:8px 16px;background:#4a2c16;color:#fff;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--y);color:var(--ink)}
+.search{max-width:1000px;margin:auto;padding:0 12px}
+input{width:100%;font:700 1rem Cairo,sans-serif;padding:10px 16px;border-radius:12px;border:2px solid var(--y);background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:8px 12px 32px;min-height:60vh}
+h2{display:inline-block;font:400 1.7rem Lalezar,Cairo,sans-serif;background:var(--red);color:#fff;padding:2px 28px;margin:22px 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid #f0d38c;border-right:5px solid var(--y);border-radius:12px;padding:10px 12px}
+h3{font-size:1.05rem;font-weight:900;flex:1 1 110px}
+.prices{display:flex;gap:6px}
+.p{background:var(--red);color:#fff;border-radius:10px;min-width:54px;text-align:center;padding:3px 8px;line-height:1.3}
+.p span{display:block;font-size:.7rem}
+.p b{font:900 1.3rem Cairo,sans-serif}
+.empty{text-align:center;padding:40px;font-weight:700}
+footer{background:var(--red);color:#fff;text-align:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));font-weight:700}
+footer a{color:#fff;display:inline-block;margin:4px 10px;direction:ltr}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<small dir="ltr">RESTAURANT MENU</small>
+<h1>مطعم نخبة الدرة</h1>
+<p>للوجبات السريعة 🍕🌯🍗<br>📍 القويعية - الشارع العام - مقابل المستشفى القديم</p>
+<a href="https://wa.me/966505272245">💬 اطلب عبر واتساب</a>
+</header>
+<div class="bar" id="bar">
+<nav id="nav" aria-label="أقسام المنيو"></nav>
+<div class="search"><input id="q" type="search" placeholder="🔍 ابحث عن وجبتك..." aria-label="بحث في المنيو"></div>
+</div>
+<main id="menu"></main>
+<footer>
+<p>مطعم نخبة الدرة</p>
+<p>📞 <a href="tel:0116520999">0116520999</a><a href="tel:0116521376">0116521376</a></p>
+<p>💬 واتساب <a href="https://wa.me/966505272245">0505272245</a></p>
+<p>📍 القويعية - الشارع العام - مقابل المستشفى القديم</p>
+<p>الأسعار تشمل الضريبة المضافة 15%</p>
+</footer>
+<script>
+// الصيغة: الاسم|السعر  أو  الاسم|صغير|وسط|كبير  (0 = غير متوفر)
+const S3=["صغير","وسط","كبير"], S2=["صغير","كبير"];
+const MENU=[
+["المقبلات","🥗",S3,"ورق عنب|8|15|30;حمص|8|15|25;متبل|8|15|25;تبولة|8|15|25;بابا غنوج|8|15|25;مشكل مقبلات|10|15|25;كبة|3"],
+["العصائر","🥤",S2,"برتقال خلاط|7|9;كوكتيل|7|9;رمان|7|9;موز حليب|7|9;تفاح|7|9;شمام|7|9;جوافة|7|9;مانجو|7|9;فراولة|7|9;ليمون|7|9;برتقال كبس|9|12;جك كبس|30;جك عصير مشكل|22;بيبسي|3;بيبسي عائلي|9;عصير ربيع|2"],
+["البيتزا","🍕",S3,"بيتزا خضار عادي|10|18|28;بيتزا خضار سبيشل|13|21|34;بيتزا خضار دجاج|13|21|34;بيتزا خضار لحم|13|21|34;بيتزا خضار تونة|13|21|34;بيتزا ببروني|13|21|34;بيتزا نقانق|13|21|34;بيتزا شاورما|13|21|34;بيتزا مرجريتا|10|17|28;عش بلبل عادي|10|18|28;عش بلبل سبيشل|13|21|34;زعتر سبيشل|8|15|23;بيتزا باربيكيو|13|21|34;بيتزا رانش|13|21|34;محمرة سبيشل|8|15|23;قرموشة شاورما|17|25|33;قرموشة كودو|17|25|33;فطيرة فلافل|12|0|20;قرموشة زنجر|17|25|33;قرموشة برجر|17|25|33;بيتزا دايناميت|13|21|34;نص كيلو فطائر بيتي|30|0|60;كيلو فطائر بيتي|60|0|60;إضافة سبيشل على أي بيتزا|3|4|6"],
+["الفطائر","🫓",null,"جبن|6;جبنة عسل|6;لبنة|6;جبن عكاوي|6;لبنة زعتر|6;لبنة زيتون|6;لبنة فلافل|7;سبانخ|6;لبنة سبانخ|7;جبن سبانخ|7;تونة|6;دجاج|6;لحم|6;محمرة|6;زعتر|6;فطيرة البيض|6;فطيرة بيض جبن|7;فطاير مشكل صغير|30;فطاير مشكل كبير|60;عرايس جبن|8;عرايس لبنة|8;عرايس لحم|9;عرايس جبن عسل|9;عرايس دجاج|9"],
+["الشاورما والسندوتشات","🌯",null,"شاورما|6;صاروخ شاورما|12;جامبو شاورما|12;شاورما عربي|16;همبرغر|8;زنجر همبرغر|13;زنجر صاج|13;تورتيلا|13;كودو صاج|13;برجر سبيشل|10;برجر صاج|13;صاروخ سمك|13;بريوشة شاورما|14;مثلثات شاورما|8;صاروخ كباب|13;صاروخ شيش|13;صاروخ كباب لحم|13;صاروخ أوصال لحم|13;فلافل عادي|5;فلافل صبة|6;صاروخ مسحب|13;إضافة جبن|1;عربي دبل|32;عربي تربل|48"],
+["المشويات والمقليات","🍗",S3,"بروستد|20;بروستد حراق|20;بروستد سمك|20;بروستد فيليه|20;نفر سمك مشوي|25;نفر مسحب مقلي|20;مشكل مشويات|30;مشكل دجاج|28;مشكل لحم|32;نص كيلو مشويات|60;كيلو مشويات|120;نفر شيش|24|58|116;نفر أوصال لحم|26|66|120;نفر مشاوي مشكل|30|60|120;نفر كباب دجاج|24|58|116;نفر كباب لحم|25|66|120;كرات بطاطس بالجبنة|10;صحن شاورما|17|0|30;صحن بطاطس|5|0|15;صحن فلافل مشكل|10|0|25;صحن فلافل عائلي|40"]
+];
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\u064B-\u065Fـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+let current=-1;
+function card(row,sizes){
+  const [name,...v]=row.split("|");
+  const multi=v.filter(p=>+p).length>1; // التسمية فقط عند وجود أكثر من سعر
+  const prices=v.map((p,i)=>+p?`<div class="p">${multi?`<span>${sizes[i]}</span>`:""}<b>${p}</b><span>ريال</span></div>`:"").join("");
+  return `<article class="card"><h3>${name}</h3><div class="prices">${prices}</div></article>`;
+}
+function render(){
+  const q=norm($("q").value);
+  const html=MENU.map(([title,icon,sizes,data],i)=>{
+    if(current>-1&&current!==i)return "";
+    const rows=data.split(";").filter(r=>norm(r.split("|")[0]).includes(q));
+    return rows.length?`<section><h2>${icon} ${title}</h2><div class="grid">${rows.map(r=>card(r,sizes)).join("")}</div></section>`:"";
+  }).join("");
+  $("menu").innerHTML=html||'<p class="empty">ما لقينا هالصنف 🙁 جرّب كلمة ثانية</p>';
+}
+function select(i){
+  current=i;
+  [...$("nav").children].forEach((b,n)=>b.setAttribute("aria-pressed",n===i+1));
+}
+function toTop(){
+  if($("bar").getBoundingClientRect().top<=0)window.scrollTo({top:document.querySelector("header").offsetHeight});
+}
+["الكل",...MENU.map(m=>m[0])].forEach((t,n)=>{
+  const b=document.createElement("button");
+  b.textContent=t;
+  b.onclick=()=>{$("q").value="";select(n-1);render();toTop();b.scrollIntoView({inline:"center",block:"nearest"})};
+  $("nav").append(b);
+});
+$("q").oninput=()=>{select(-1);render();toTop()};
+select(-1);render();
+</script>
+</body>
+</html>
