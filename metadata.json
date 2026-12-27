@@ -1,6 +1,0 @@
-{
-  "name": "مطعم نخبة الدرة",
-  "description": "تطبيق ويب متكامل لمطعم نخبة الدرة للطلبات والتوصيل والاستلام ولوحة تحكم الإدارة",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
